@@ -50,6 +50,6 @@ export type BmiCategory = 'underweight' |
   'class 3 obesity';
 
 export type BMI = {
-  bmi: number,
+  index: number,
   category: BmiCategory
 }
