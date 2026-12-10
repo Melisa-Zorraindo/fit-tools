@@ -10,6 +10,7 @@ export {
 export {
   calculateBodyFatPercentage, calculateBodyFatPercentageAda
 } from './bodyFat-calculator.js'
+export { calculateBmi } from './bmi-calculator.js'
 export type {
   ActivityLevel, BMI, BmiCategory, BmrCoefficientHB, Gender, Goal, Macros
 } from './types.js'
