@@ -130,11 +130,11 @@ const tdee = calculateTdee(bmr, 'moderate', 'maintain');
 
 | Label | Meaning | Effect on calories |
 | --- | --- | --- |
-| `moderateLose` | Faster, more aggressive fat loss | Larger deficit below maintenance |
-| `mildLose` | Slow, sustainable fat loss | Small deficit below maintenance |
+| `moderateLose` | Faster, more aggressive fat loss | Larger deficit, 15% below maintenance |
+| `mildLose` | Slow, sustainable fat loss | Small deficit, 10% below maintenance |
 | `maintain` | Keep current weight | No adjustment (TDEE = maintenance) |
-| `mildGain` | Slow, lean weight gain | Small surplus above maintenance |
-| `moderateGain` | Faster weight gain | Larger surplus above maintenance |
+| `mildGain` | Slow, lean weight gain | Small surplus, 10% above maintenance |
+| `moderateGain` | Faster weight gain | Larger surplus, 15% above maintenance |
 
 #### Macronutrients
 
