@@ -13,24 +13,46 @@ import type { Macros } from "./types.js"
 export const calculateMacros = (
   tdee: number, carbs?: number, fat?: number, protein?: number, weight?: number
 ): Macros => {
-  const p = Math.floor((tdee * (protein ?? 0) / 100) / PROTEIN_CALORIES)
-    || Math.floor((weight ?? 0) * 2);
+  let c = carbs, f = fat, p = protein; // percentages of tdee
 
-  let remainingCalories = tdee - p * PROTEIN_CALORIES;
+  const proteinFromWeight = p == null && weight != null;
+  if (proteinFromWeight) {
+    p = (weight! * 2 * PROTEIN_CALORIES / tdee) * 100; // 2 g/kg, as a percentage
+  }
 
-  const c = carbs != null
-    ? Math.floor((tdee * (carbs ?? 0) / 100) / CARBS_CALORIES)
-    : Math.floor((remainingCalories / 2) / CARBS_CALORIES);
+  if (c == null && f == null && p == null) {
+    c = 40;
+    f = 30;
+    p = 30;
+  } else if (c == null && f == null) {          // only protein passed
+    c = (100 - p!) / 2;
+    f = (100 - p!) / 2;
+  } else if (f == null && p == null) {          // only carbs passed
+    f = (100 - c!) * 0.6;
+    p = (100 - c!) * 0.4;                       // more fat than protein
+  } else if (c == null && p == null) {          // only fat passed
+    c = (100 - f!) * 0.6;
+    p = (100 - f!) * 0.4;                       // more carbs than protein
+  } else if (c == null) {
+    c = 100 - f! - p!;
+  } else if (f == null) {
+    f = 100 - c - p!;
+  } else if (p == null) {
+    p = 100 - c - f;
+  } else if (proteinFromWeight && c + f > 0) {  // carbs + fat + weight: protein is fixed,
+    const scale = (100 - p) / (c + f);          // so carbs and fat share what is left
+    c *= scale;
+    f *= scale;
+  }
 
-  remainingCalories = remainingCalories - c * CARBS_CALORIES;
-
-  const f = fat != null
-    ? Math.floor((tdee * (fat ?? 0) / 100) / FAT_CALORIES)
-    : Math.floor((remainingCalories) / FAT_CALORIES);
+  const toGrams = (pct: number, kcalPerGram: number) =>
+    Math.floor((tdee * pct / 100) / kcalPerGram);
 
   return {
-    carbs: c,
-    fat: f,
-    protein: p,
+    carbs: toGrams(c!, CARBS_CALORIES),
+    fat: toGrams(f!, FAT_CALORIES),
+    protein: proteinFromWeight
+      ? Math.floor(weight! * 2)                 // avoids the percent round-trip
+      : toGrams(p!, PROTEIN_CALORIES),
   };
-}
+};
