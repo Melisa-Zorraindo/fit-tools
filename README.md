@@ -148,7 +148,7 @@ Calculates daily grams of carbohydrates, fat, and protein from a given TDEE.
 - protein?: integer - percentage of calories from protein (0-100). Must be provided if weight is not provided
 - weight?: integer | float - in kilograms. Must be provided if protein is not provided
 
-> Macronutrient percentages must total 100 when all are provided. If protein is omitted, its percentage is calculated as 100 - carbs - fat.
+> Macronutrient percentages must total 100 when all are provided. If protein is omitted, protein is calculated from body weight at 2 g per kg (`protein grams = weight * 2`). Carbs and fat then share the remaining calories: if both are provided, they are scaled proportionally (keeping their ratio) to fill those calories.
 
 *Returns*
 
