@@ -73,6 +73,9 @@ Calculates daily calories burned at rest using the Harris-Benedict equation.
 *Example*
 ```typescript
 const bmr = calculateBmrHarrisBenedict('female', 30, 65, 170);
+
+console.log(bmr);
+// 1443
 ```
 
 #### Basal Metabolic Rate (BMR - Mifflin-St Jeor formula)
@@ -95,6 +98,9 @@ Calculates daily calories burned at rest using the Mifflin-St Jeor equation.
 *Example*
 ```typescript
 const bmr = calculateBmrMifflinStJeor('male', 53, 90.5, 175);
+
+console.log(bmr);
+// 1401
 ```
 
 #### Total Daily Energy Expenditure (TDEE)
@@ -113,7 +119,10 @@ Calculates daily calorie needs based on BMR, activity level, and goal.
 
 *Example*
 ```typescript
-const tdee = calculateTdee(bmr, 'moderate', 'maintain');
+const tdee = calculateTdee(1401, 'moderate', 'maintain');
+
+console.log(tdee);
+// 2171
 ```
 
 ##### About `activityLevel`:
@@ -136,7 +145,7 @@ const tdee = calculateTdee(bmr, 'moderate', 'maintain');
 | `mildGain` | Slow, lean weight gain | Small surplus, 10% above maintenance |
 | `moderateGain` | Faster weight gain | Larger surplus, 15% above maintenance |
 
-#### Macronutrients
+#### Macronutrients (Daily macronutrient distribution)
 
 Calculates daily grams of carbohydrates, fat, and protein from a given TDEE.
 
@@ -158,11 +167,17 @@ Calculates daily grams of carbohydrates, fat, and protein from a given TDEE.
 
 Using protein percentage:
 ```typescript
-const macros = calculateMacros(2000, 40, 30, 30);
+const macros = calculateMacros(2171, 40, 30, 30);
+
+console.log(macros);
+// { carbs: 217, fat: 72, protein: 162 }
 ```
 Using body weight:
 ```typescript
-const macros = calculateMacros(2000, 40, 30, undefined, 65);
+const macros = calculateMacros(2171, 40, 30, undefined, 65);
+
+console.log(macros)
+// { carbs: 235, fat: 78, protein: 130 }
 ```
 
 #### Body fat percentage (U.S. Navy formula)
@@ -177,7 +192,7 @@ Calculates the estimated body fat percentage using the U.S Navy method.
 - height: integer - in centimeters
 - hip?: integer - in centimeters. Hip circumference measured at the widest point of the glutes.
 
-> When hip circumference is provided with gender 'female', the result will be a closer estimate to reality.
+> It is recommended to provide hip circumference with gender 'female' to obtain a closer estimate to reality. Providing hip circumference with gender 'male' has no effect in the calculation.
 
 *Returns*
 - body fat percentage: float
@@ -185,6 +200,9 @@ Calculates the estimated body fat percentage using the U.S Navy method.
 *Example*
 ```typescript
 const bodyFat = calculateBodyFatPercentage('female', 80, 27, 163, 100);
+
+console.log(bodyFat);
+// 35.32
 ```
 
 #### Body fat percentage (American Diabetes Association formula)
@@ -217,9 +235,15 @@ All 1RM functions return a number rounded to one decimal place.
 - liftedReps: integer - repetitions performed
 - liftedWeight: integer | float - lifted weight in kilograms
 
+*Returns*
+- 1RM: integer | float - in kg. Rounded down to one decimal place
+
 *Example*
 ```typescript
 const orm = calculateOneRepMaxBrzycki(5, 100);
+
+console.log(orm);
+// 112.5
 ```
 
 ##### Epley formula
@@ -229,9 +253,15 @@ const orm = calculateOneRepMaxBrzycki(5, 100);
 - liftedReps: integer - repetitions performed
 - liftedWeight: integer | float - lifted weight in kilograms
 
+*Returns*
+- 1RM: float - in kg. Rounded down to one decimal place
+
 *Example*
 ```typescript
 const orm = calculateOneRepMaxEpley(5, 100);
+
+console.log(orm);
+// 116.7
 ```
 
 ##### Lombardi formula
@@ -241,9 +271,15 @@ const orm = calculateOneRepMaxEpley(5, 100);
 - liftedReps: integer - repetitions performed
 - liftedWeight: integer | float - lifted weight in kilograms
 
+*Returns*
+- 1RM: float - in kg. Rounded down to one decimal place
+
 *Example*
 ```typescript
 const orm = calculateOneRepMaxLombardi(5, 100);
+
+console.log(orm);
+// 117.5
 ```
 
 ##### O'Conner formula
@@ -253,9 +289,15 @@ const orm = calculateOneRepMaxLombardi(5, 100);
 - liftedReps: integer - repetitions performed
 - liftedWeight: integer | float - lifted weight in kilograms
 
+*Returns*
+- 1RM: float - in kg. Rounded down to one decimal place
+
 *Example*
 ```typescript
 const orm = calculateOneRepMaxOConner(5, 100);
+
+console.log(orm);
+// 112.5
 ```
 
 ##### Tuchscherer formula
@@ -268,16 +310,22 @@ Estimates one-rep max using reps, RPE (rate of perceived exertion), and lifted w
 - liftedRpe: integer | float - rate of perceived exertion. Valid range: 6.5 to 10, in increments of 0.5
 - liftedWeight: integer | float - lifted weight in kilograms
 
+*Returns*
+- 1RM: float - in kg. Rounded down to one decimal place
+
 *Example*
 ```typescript
 const orm = calculateOneRepMaxTuchscherer(5, 8.5, 100);
+
+console.log(orm);
+// 121.4
 ```
 
 #### Estimated weight to lift
 
 Calculates the recommended training weight, given a known one-rep max.
 
-> Although it uses similar inputs to the Tuchscherer formula, this function does not estimate 1RM — it derives a working weight from an existing 1RM.
+> Although it uses similar inputs to the Tuchscherer formula, this function does not estimate 1RM - it derives a working weight from an existing 1RM.
 
 *Parameters*
 
@@ -285,9 +333,15 @@ Calculates the recommended training weight, given a known one-rep max.
 - desiredRpe: integer | float - desired rate of perceived exertion. Valid range: 6.5 to 10, in increments of 0.5
 - oneRepMax: integer | float - in kilograms
 
+*Returns*
+- estimated weigth to lift: float - in kg. Rounded down to one decimal place
+
 *Example*
 ```typescript
 const weight = calculateWeightToLift(5, 8, 100);
+
+console.log(weight);
+// 81.1
 ```
 
 ## Important Note
