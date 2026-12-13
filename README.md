@@ -14,6 +14,7 @@ It provides formulas for energy expenditure, macronutrients, and one-rep max est
 - Body fat calculator:
   - using the U.S. Navy formula
   - using the American Diabetes Association formula
+- BMI (Body Mass Index) calculator
 
 **Strength training**
 - One-rep max (1RM) estimation formulas:
@@ -222,11 +223,36 @@ Calculates the estimated body fat percentage using the American Diabetes Associa
 *Example*
 ```typescript
 const bodyFat = calculateBodyFatPercentageAda(42, 'female', 58, 163);
+
+console.log(bodyFat);
+// 31.12
+```
+
+#### BMI (Body Mass Idex)
+
+Calculates the estimated body mass index.
+
+*Parameters*
+
+- weight: integer | float - in kilograms
+- height: integer - in centimeters
+
+*Returns*
+- BMI: { index: integer | float, category: BmiCategory } - an object containing the index and the category.
+
+> BmiCategory is an enum with the following values: 'underweight' | 'healthy' | 'overweight' | 'class 1 obesity' |'class 2 obesity' | 'class 3 obesity';
+
+> `index` is purposefully not rounded down to avoid rounding that would cause the category to be under or above the real category.
+
+*Example*
+```typescript
+const bmi = calculateBmi(60, 163);
+
+console.log(bmi);
+// { index: 22.582709172343712, category: "healthy" }
 ```
 
 #### One-Rep Max (1RM) estimation
-
-All 1RM functions return a number rounded to one decimal place.
 
 ##### Brzycki formula
 
